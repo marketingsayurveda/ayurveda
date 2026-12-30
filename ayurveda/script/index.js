@@ -15,4 +15,37 @@ document.addEventListener("DOMContentLoaded", () => {
       button.setAttribute("aria-expanded", String(isOpen));
     });
   });
+
+  // Galerías: el swipe lo resuelve el scroll nativo; aquí solo van las flechas
+  // y el contador, sincronizados con la posición real del scroll.
+  document.querySelectorAll("[data-gallery]").forEach((gallery) => {
+    const track = gallery.querySelector(".gallery__track");
+    const prev = gallery.querySelector(".gallery__arrow--prev");
+    const next = gallery.querySelector(".gallery__arrow--next");
+    const counter = gallery.querySelector(".gallery__counter");
+    const total = track.children.length;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const currentIndex = () =>
+      track.clientWidth ? Math.round(track.scrollLeft / track.clientWidth) : 0;
+
+    const update = () => {
+      const index = currentIndex();
+      counter.textContent = `${index + 1} / ${total}`;
+      prev.disabled = index === 0;
+      next.disabled = index === total - 1;
+    };
+
+    const move = (step) => {
+      track.scrollTo({
+        left: (currentIndex() + step) * track.clientWidth,
+        behavior: reducedMotion.matches ? "auto" : "smooth",
+      });
+    };
+
+    prev.addEventListener("click", () => move(-1));
+    next.addEventListener("click", () => move(1));
+    track.addEventListener("scroll", update, { passive: true });
+    update();
+  });
 });

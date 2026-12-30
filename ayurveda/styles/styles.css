@@ -396,36 +396,115 @@ main {
 .retreat-card__image {
   position: relative;
   overflow: hidden;
-  height: 400px;
-  padding: 14px;
   width: 100%;
+  padding: 14px;
+  aspect-ratio: 9 / 10;
+  border-radius: 10px 10px 0 0;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
+  align-items: flex-end;
+  justify-content: space-between;
   gap: 8px;
 }
 
-.retreat-card__image img {
+/* Galería: scroll-snap nativo (swipe en móvil) + flechas (script/index.js) */
+.gallery {
   position: absolute;
   inset: 0;
+}
+
+.gallery__track {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.gallery__track::-webkit-scrollbar { display: none; }
+
+.gallery__track:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: -3px;
+}
+
+.gallery__track img {
+  flex: 0 0 100%;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.gallery__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--dark);
+  cursor: pointer;
+}
+
+.gallery__arrow--prev { left: 4px; }
+.gallery__arrow--next { right: 4px; }
+
+.gallery__arrow svg {
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+}
+
+.gallery__arrow:hover svg { background: var(--white); }
+
+.gallery__arrow:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: -2px;
+  border-radius: 50%;
+}
+
+.gallery__arrow:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gallery__counter {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 3px 10px;
+  background: rgba(18, 18, 18, 0.55);
+  border-radius: 1rem;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.8rem;
 }
 
 .retreat-card__price {
   position: relative;
-  background: var(--green);
-  color: var(--white);
-  font-weight: 900;
-  font-size: 1.5rem;
-  padding: 9px 18px;
-  border-radius: 30px;
+  padding: 7px 14px;
+  background: var(--white);
+  border-radius: 2rem;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.3;
 }
 
 .retreat-card__interest {
   position: relative;
+  padding: 7px 16px;
+  font-size: 1rem;
+  line-height: 1.43;
 }
 
 .retreat-card__body {
