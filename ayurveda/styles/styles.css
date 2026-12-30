@@ -378,6 +378,7 @@ main {
   width: 100%;
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-start;
   justify-content: center;
   gap: 34px;
 }
@@ -478,23 +479,32 @@ main {
 }
 
 .retreat-card__more {
-  width: 100%;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 13px 16px;
-  border: 15px solid var(--green);
-  border-radius: 5px;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  background: none;
+  border: none;
+  font-family: var(--font-body);
   font-weight: 700;
-  font-size: 1.3rem;
+  font-size: 1rem;
   color: var(--ink);
-  margin-top: 1.5rem;
+  text-decoration: underline;
+  text-decoration-color: var(--green);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  cursor: pointer;
+  margin-top: 1rem;
 }
+
+.retreat-card__more:hover { color: var(--ink-secondary); }
 
 .retreat-card__more i,
 .retreat-card__more svg {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
   transition: transform 0.3s ease;
 }
@@ -504,41 +514,42 @@ main {
   transform: rotate(180deg);
 }
 
+/* El panel se abre dentro de la tarjeta (0fr → 1fr) y empuja el contenido */
 .retreat-card__toogle {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  z-index: 5;
-  overflow: hidden;
-  max-height: 0;
-  opacity: 0;
-  transform: translateY(-12px);
-  background: var(--white);
-  border-radius: 1rem;
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.15);
-  padding: 0 2rem;
-  pointer-events: none;
-  transition: max-height 0.45s ease, opacity 0.35s ease, transform 0.35s ease,
-    padding 0.35s ease;
-  margin-top: 1rem;
-  border: 15px solid var(--green);
+  display: grid;
+  grid-template-rows: 0fr;
+  width: 100%;
+  visibility: hidden;
+  transition: grid-template-rows 0.35s ease, visibility 0.35s;
 }
 
 .retreat-card__toogle.is-open {
-  max-height: 900px;
-  opacity: 1;
-  transform: translateY(0);
-  padding: 1.25rem 2rem 1.5rem;
-  pointer-events: auto;
+  grid-template-rows: 1fr;
+  visibility: visible;
 }
 
-.retreat-card__toogle span {
-  display: block;
+.retreat-card__details {
+  min-height: 0;
+  overflow: hidden;
   text-align: left;
   font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--ink);
+  line-height: 1.5;
+}
+
+.retreat-card__details p { margin: 12px 0 0; }
+
+.retreat-card__details ul {
+  list-style: disc;
+  margin: 8px 0 12px;
+  padding-left: 1.2rem;
+}
+
+.retreat-card__details li + li { margin-top: 4px; }
+
+.retreat-card__details li::marker { color: var(--green); }
+
+@media (prefers-reduced-motion: reduce) {
+  .retreat-card__toogle { transition: none; }
 }
 
 .all-retreats-link {
