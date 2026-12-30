@@ -26,6 +26,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const total = track.children.length;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+    // Destino de las flechas: permite encadenar clics durante la animación.
+    let targetIndex = 0;
+    let settleTimer;
+
     const currentIndex = () =>
       track.clientWidth ? Math.round(track.scrollLeft / track.clientWidth) : 0;
 
@@ -37,15 +41,27 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const move = (step) => {
+      targetIndex = Math.min(Math.max(targetIndex + step, 0), total - 1);
       track.scrollTo({
-        left: (currentIndex() + step) * track.clientWidth,
+        left: targetIndex * track.clientWidth,
         behavior: reducedMotion.matches ? "auto" : "smooth",
       });
     };
 
     prev.addEventListener("click", () => move(-1));
     next.addEventListener("click", () => move(1));
-    track.addEventListener("scroll", update, { passive: true });
+    track.addEventListener(
+      "scroll",
+      () => {
+        update();
+        // Tras un swipe, las flechas continúan desde la foto visible.
+        window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(() => {
+          targetIndex = currentIndex();
+        }, 150);
+      },
+      { passive: true },
+    );
     update();
   });
 });
