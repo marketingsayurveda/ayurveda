@@ -279,6 +279,8 @@ main {
 }
 
 .hero__image {
+  flex: 0 0 440px;
+  aspect-ratio: 1 / 1;
   border-radius: 10px;
   overflow: hidden;
 }
