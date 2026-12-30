@@ -1223,6 +1223,12 @@ main {
   .faq__title { font-size: 26px; }
 }
 
+@media (max-width: 640px) {
+  .hero__inner { padding: 24px; }
+
+  .hero__headline { font-size: 2.5rem; line-height: 1.15; }
+}
+
 /* =========================================
    Contact page (contact-page.html)
    ========================================= */
