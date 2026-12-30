@@ -231,9 +231,10 @@ main {
 }
 
 .hero__features {
-  display: flex;
-  align-items: flex-start;
-  gap: 26px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 22px 26px;
   width: 100%;
   padding-top: 14px;
 }
@@ -241,7 +242,6 @@ main {
 
 
 .feature {
-  flex: 1 1 0;
   min-width: 0;
   display: flex;
   align-items: flex-start;
@@ -279,6 +279,8 @@ main {
 }
 
 .hero__image {
+  flex: 0 0 440px;
+  aspect-ratio: 1 / 1;
   border-radius: 10px;
   overflow: hidden;
 }
@@ -378,6 +380,7 @@ main {
   width: 100%;
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-start;
   justify-content: center;
   gap: 34px;
 }
@@ -395,36 +398,115 @@ main {
 .retreat-card__image {
   position: relative;
   overflow: hidden;
-  height: 400px;
-  padding: 14px;
   width: 100%;
+  padding: 14px;
+  aspect-ratio: 9 / 10;
+  border-radius: 10px 10px 0 0;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
+  align-items: flex-end;
+  justify-content: space-between;
   gap: 8px;
 }
 
-.retreat-card__image img {
+/* Galería: scroll-snap nativo (swipe en móvil) + flechas (script/index.js) */
+.gallery {
   position: absolute;
   inset: 0;
+}
+
+.gallery__track {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.gallery__track::-webkit-scrollbar { display: none; }
+
+.gallery__track:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: -3px;
+}
+
+.gallery__track img {
+  flex: 0 0 100%;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.gallery__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--dark);
+  cursor: pointer;
+}
+
+.gallery__arrow--prev { left: 4px; }
+.gallery__arrow--next { right: 4px; }
+
+.gallery__arrow svg {
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+}
+
+.gallery__arrow:hover svg { background: var(--white); }
+
+.gallery__arrow:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: -2px;
+  border-radius: 50%;
+}
+
+.gallery__arrow:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gallery__counter {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 3px 10px;
+  background: rgba(18, 18, 18, 0.55);
+  border-radius: 1rem;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.8rem;
 }
 
 .retreat-card__price {
   position: relative;
-  background: var(--green);
-  color: var(--white);
-  font-weight: 900;
-  font-size: 1.5rem;
-  padding: 9px 18px;
-  border-radius: 30px;
+  padding: 7px 14px;
+  background: var(--white);
+  border-radius: 2rem;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.3;
 }
 
 .retreat-card__interest {
   position: relative;
+  padding: 7px 16px;
+  font-size: 1rem;
+  line-height: 1.43;
 }
 
 .retreat-card__body {
@@ -478,23 +560,32 @@ main {
 }
 
 .retreat-card__more {
-  width: 100%;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 13px 16px;
-  border: 15px solid var(--green);
-  border-radius: 5px;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  background: none;
+  border: none;
+  font-family: var(--font-body);
   font-weight: 700;
-  font-size: 1.3rem;
+  font-size: 1rem;
   color: var(--ink);
-  margin-top: 1.5rem;
+  text-decoration: underline;
+  text-decoration-color: var(--green);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  cursor: pointer;
+  margin-top: 1rem;
 }
+
+.retreat-card__more:hover { color: var(--ink-secondary); }
 
 .retreat-card__more i,
 .retreat-card__more svg {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
   transition: transform 0.3s ease;
 }
@@ -504,41 +595,42 @@ main {
   transform: rotate(180deg);
 }
 
+/* El panel se abre dentro de la tarjeta (0fr → 1fr) y empuja el contenido */
 .retreat-card__toogle {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  z-index: 5;
-  overflow: hidden;
-  max-height: 0;
-  opacity: 0;
-  transform: translateY(-12px);
-  background: var(--white);
-  border-radius: 1rem;
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.15);
-  padding: 0 2rem;
-  pointer-events: none;
-  transition: max-height 0.45s ease, opacity 0.35s ease, transform 0.35s ease,
-    padding 0.35s ease;
-  margin-top: 1rem;
-  border: 15px solid var(--green);
+  display: grid;
+  grid-template-rows: 0fr;
+  width: 100%;
+  visibility: hidden;
+  transition: grid-template-rows 0.35s ease, visibility 0.35s;
 }
 
 .retreat-card__toogle.is-open {
-  max-height: 900px;
-  opacity: 1;
-  transform: translateY(0);
-  padding: 1.25rem 2rem 1.5rem;
-  pointer-events: auto;
+  grid-template-rows: 1fr;
+  visibility: visible;
 }
 
-.retreat-card__toogle span {
-  display: block;
+.retreat-card__details {
+  min-height: 0;
+  overflow: hidden;
   text-align: left;
   font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--ink);
+  line-height: 1.5;
+}
+
+.retreat-card__details p { margin: 12px 0 0; }
+
+.retreat-card__details ul {
+  list-style: disc;
+  margin: 8px 0 12px;
+  padding-left: 1.2rem;
+}
+
+.retreat-card__details li + li { margin-top: 4px; }
+
+.retreat-card__details li::marker { color: var(--green); }
+
+@media (prefers-reduced-motion: reduce) {
+  .retreat-card__toogle { transition: none; }
 }
 
 .all-retreats-link {
@@ -652,6 +744,30 @@ main {
   padding-top: 1rem;
 }
 
+/* Consultation CTA */
+.consult__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  max-width: 1010px;
+  padding: 32px 40px;
+  background: var(--green-light);
+  border-radius: 10px;
+}
+
+.consult__title {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  color: var(--green-ink);
+}
+
+.consult__cta {
+  flex-shrink: 0;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
 /* Story */
 .story .container {
   display: flex;
@@ -722,6 +838,66 @@ main {
   line-height: 1.3;
   color: var(--ink);
   margin: 6px 0 0;
+}
+
+/* FAQ */
+.faq .container {
+  max-width: 950px;
+}
+
+.faq__title {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.faq__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq__item {
+  background: var(--white);
+  border-radius: 10px;
+}
+
+.faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.35;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq__question::-webkit-details-marker { display: none; }
+
+.faq__question:focus-visible {
+  outline: 2px solid var(--dark);
+  outline-offset: 2px;
+}
+
+.faq__question svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+}
+
+.faq__item[open] .faq__question svg { transform: rotate(180deg); }
+
+.faq__answer {
+  margin: 0;
+  padding: 0 24px 20px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
 }
 
 .divider {
@@ -955,6 +1131,35 @@ main {
 
 .footer__contacts p a { font-weight: 400; }
 
+.footer__social {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.footer__social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--footer-heading);
+  border-radius: 50%;
+  color: var(--white);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.footer__social a:hover,
+.footer__social a:focus-visible {
+  background: var(--white);
+  color: var(--dark);
+}
+
+.footer__social svg {
+  width: 20px;
+  height: 20px;
+}
+
 /* Responsive */
 @media (max-width: 1100px) {
   .hero__image { flex: 0 0 320px; width: 320px; height: 320px; }
@@ -989,7 +1194,7 @@ main {
 
   .hero__image { flex: 0 0 auto; width: 100%; height: auto; aspect-ratio: 1 / 1; }
 
-  .hero__features { flex-direction: column; gap: 20px; }
+  .hero__features { grid-template-columns: 1fr; gap: 20px; }
 
   .assurance__grid,
   .includes__panel { grid-template-columns: 1fr; }
@@ -1002,6 +1207,10 @@ main {
 
   .testimonial { height: auto; }
 
+  .consult__inner { flex-direction: column; padding: 28px 24px; text-align: center; }
+
+  .consult__cta { flex-shrink: 1; }
+
   .story__paragraph { max-width: none; margin-top: 0; }
 
   .contact__copy { padding: 0; }
@@ -1010,7 +1219,14 @@ main {
   .field select,
   .field textarea { font-size: 16px; }
 
-  .section-title { font-size: 26px; }
+  .section-title,
+  .faq__title { font-size: 26px; }
+}
+
+@media (max-width: 640px) {
+  .hero__inner { padding: 24px; }
+
+  .hero__headline { font-size: 2.5rem; line-height: 1.15; }
 }
 
 /* =========================================
