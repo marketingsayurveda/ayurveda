@@ -231,9 +231,10 @@ main {
 }
 
 .hero__features {
-  display: flex;
-  align-items: flex-start;
-  gap: 26px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 22px 26px;
   width: 100%;
   padding-top: 14px;
 }
@@ -241,7 +242,6 @@ main {
 
 
 .feature {
-  flex: 1 1 0;
   min-width: 0;
   display: flex;
   align-items: flex-start;
@@ -1049,7 +1049,7 @@ main {
 
   .hero__image { flex: 0 0 auto; width: 100%; height: auto; aspect-ratio: 1 / 1; }
 
-  .hero__features { flex-direction: column; gap: 20px; }
+  .hero__features { grid-template-columns: 1fr; gap: 20px; }
 
   .assurance__grid,
   .includes__panel { grid-template-columns: 1fr; }
