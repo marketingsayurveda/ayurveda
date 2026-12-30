@@ -652,6 +652,30 @@ main {
   padding-top: 1rem;
 }
 
+/* Consultation CTA */
+.consult__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  max-width: 1010px;
+  padding: 32px 40px;
+  background: var(--green-light);
+  border-radius: 10px;
+}
+
+.consult__title {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  color: var(--green-ink);
+}
+
+.consult__cta {
+  flex-shrink: 0;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
 /* Story */
 .story .container {
   display: flex;
@@ -1061,6 +1085,10 @@ main {
   .testimonial-row { grid-template-columns: 1fr; }
 
   .testimonial { height: auto; }
+
+  .consult__inner { flex-direction: column; padding: 28px 24px; text-align: center; }
+
+  .consult__cta { flex-shrink: 1; }
 
   .story__paragraph { max-width: none; margin-top: 0; }
 
